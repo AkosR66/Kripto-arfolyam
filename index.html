@@ -30,7 +30,7 @@ function renderChart(series,start,end){
 async function openChart(c){
  const req=++chartRequest;modal.classList.add('open');document.body.classList.add('modalopen');document.getElementById('charttitle').textContent=c+'/EUR · 24 óra';chartStatus.textContent='5 perces adatok lekérése…';svg.innerHTML='';
  const end=Date.now(),start=end-24*3600000,from=Math.floor(start/300000)*300000;
- const sources=[{name:'Bybit EU',color:'#60a5fa',url:`https://api.bybit.eu/v5/market/kline?category=spot&symbol=${c}EUR&interval=5&start=${from}&end=${end}&limit=300`,parse:parseBybit},{name:'Binance',color:'#fbbf24',url:`https://data-api.binance.vision/api/v3/klines?symbol=${c}EUR&interval=5&startTime=${from}&endTime=${end}&limit=300`,parse:parseBinance}];
+ const sources=[{name:'Bybit EU',color:'#60a5fa',url:`https://api.bybit.eu/v5/market/kline?category=spot&symbol=${c}EUR&interval=5&start=${from}&end=${end}&limit=300`,parse:parseBybit},{name:'Binance',color:'#fbbf24',url:`https://data-api.binance.vision/api/v3/klines?symbol=${c}EUR&interval=5m&startTime=${from}&endTime=${end}&limit=300`,parse:parseBinance}];
  const results=await Promise.all(sources.map(async s=>{try{return {...s,points:s.parse(await timeoutFetch(s.url)).filter(p=>p.t>=start&&p.t<=end)}}catch(e){return {...s,points:[],error:e.message}}}));
  if(req!==chartRequest)return;
  renderChart(results,start,end);
